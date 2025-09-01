@@ -16,6 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const modalContent = document.getElementById('modal-content');
     const closeModalBtn = document.getElementById('close-modal-btn');
     const notificationContainer = document.getElementById('notification-container');
+    const libraryFilters = document.getElementById('library-filters');
     
     // Account modal elements
     const accountBtn = document.getElementById('account-btn');
@@ -37,6 +38,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- APP STATE ---
     let library = [];
+    let currentFilter = 'All';
 
     // --- HELPER FUNCTIONS ---
     const showNotification = (message, isError = false) => {
@@ -83,20 +85,62 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     // --- RENDER FUNCTIONS ---
+    const updateFilterCounts = () => {
+        const counts = {
+            All: library.length,
+            Reading: library.filter(m => m.status === 'Reading').length,
+            Completed: library.filter(m => m.status === 'Completed').length,
+            'On-Hold': library.filter(m => m.status === 'On-Hold').length,
+            Dropped: library.filter(m => m.status === 'Dropped').length,
+            'Plan to Read': library.filter(m => m.status === 'Plan to Read').length,
+        };
+
+        if (libraryFilters) {
+            libraryFilters.querySelectorAll('.filter-btn').forEach(btn => {
+                const filter = btn.dataset.filter;
+                const countBadge = btn.querySelector('.count-badge');
+                if (countBadge && counts[filter] !== undefined) {
+                    countBadge.textContent = counts[filter];
+                }
+            });
+        }
+    };
+
     const renderLibrary = () => {
         libraryList.innerHTML = '';
-        
-        // Update library count
+        updateFilterCounts();
+
         const libraryCount = document.getElementById('library-count');
         if (libraryCount) {
             libraryCount.textContent = `${library.length} title${library.length !== 1 ? 's' : ''}`;
         }
-        
+
+        const filteredLibrary = library.filter(manhwa => {
+            if (currentFilter === 'All') return true;
+            return manhwa.status === currentFilter;
+        });
+
         if (library.length === 0) {
             libraryPlaceholder.classList.remove('hidden');
+            libraryPlaceholder.innerHTML = `
+                <div class="w-24 h-24 mx-auto mb-6 bg-gradient-to-r from-gray-600 to-gray-500 rounded-full flex items-center justify-center">
+                    <svg class="w-12 h-12 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                </div>
+                <h3 class="text-xl font-semibold text-gray-300 mb-2">Your library is empty</h3>
+                <p class="text-gray-400">Search for a manhwa above to start building your collection!</p>
+            `;
+        } else if (filteredLibrary.length === 0) {
+            libraryPlaceholder.classList.remove('hidden');
+            libraryPlaceholder.innerHTML = `
+                <div class="w-24 h-24 mx-auto mb-6 bg-gradient-to-r from-gray-600 to-gray-500 rounded-full flex items-center justify-center">
+                    <svg class="w-12 h-12 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V7H3z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7l9-4 9 4"></path></svg>
+                </div>
+                <h3 class="text-xl font-semibold text-gray-300 mb-2">No manhwa in this filter</h3>
+                <p class="text-gray-400">Try selecting another filter or adding more manhwa to your library.</p>
+            `;
         } else {
             libraryPlaceholder.classList.add('hidden');
-            library.forEach(manhwa => {
+            filteredLibrary.forEach(manhwa => {
                 const isCompleted = manhwa.status === 'Completed';
                 const currentProgress = isCompleted ? manhwa.lastChapter : manhwa.currentChapter;
                 
@@ -420,6 +464,26 @@ document.addEventListener('DOMContentLoaded', () => {
         searchResultsContainer.innerHTML = '';
         searchInput.value = '';
     });
+
+    if (libraryFilters) {
+        libraryFilters.addEventListener('click', (e) => {
+            const filterBtn = e.target.closest('.filter-btn');
+            if (filterBtn) {
+                const filterValue = filterBtn.dataset.filter;
+                if (filterValue) {
+                    currentFilter = filterValue;
+
+                    // Update active class
+                    libraryFilters.querySelectorAll('.filter-btn').forEach(btn => {
+                        btn.classList.remove('active-filter');
+                    });
+                    filterBtn.classList.add('active-filter');
+
+                    renderLibrary();
+                }
+            }
+        });
+    }
 
     // Home page navigation function
     const goToHomePage = () => {

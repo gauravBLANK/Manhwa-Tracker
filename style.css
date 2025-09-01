@@ -240,3 +240,34 @@ input:focus, select:focus, button:focus {
 * {
     transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
+
+/* Filter Buttons */
+.filter-btn {
+    background-color: rgba(31, 41, 55, 0.5); /* gray-800 with opacity */
+    color: #9CA3AF; /* gray-400 */
+    border: 1px solid transparent;
+    transition: all 0.2s ease-in-out;
+}
+
+.filter-btn:hover {
+    background-color: #374151; /* gray-700 */
+    color: #F9FAFB; /* gray-50 */
+    border-color: #4b5563;
+}
+
+.filter-btn.active-filter {
+    background: linear-gradient(to right, #4F46E5, #7C3AED);
+    color: #FFFFFF;
+    border-color: transparent;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(79, 70, 229, 0.4);
+}
+
+.filter-btn.active-filter .count-badge {
+    background-color: #FFFFFF;
+    color: #4F46E5; /* indigo-600 */
+}
+
+.count-badge {
+    transition: all 0.2s ease-in-out;
+}

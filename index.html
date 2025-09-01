@@ -151,6 +151,35 @@
                 </span>
               </div>
             </div>
+
+            <!-- Filter Buttons -->
+            <div id="library-filters" class="flex flex-wrap items-center gap-3 mb-6 border-b border-gray-700/50 pb-4">
+              <button data-filter="All" class="filter-btn active-filter text-sm font-semibold py-2 px-4 rounded-lg flex items-center gap-2 transition-all duration-200">
+                <span>All</span>
+                <span class="count-badge bg-gray-600 text-gray-200 text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+              </button>
+              <button data-filter="Reading" class="filter-btn text-sm font-semibold py-2 px-4 rounded-lg flex items-center gap-2 transition-all duration-200">
+                <span>Reading</span>
+                <span class="count-badge bg-gray-600 text-gray-200 text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+              </button>
+              <button data-filter="Completed" class="filter-btn text-sm font-semibold py-2 px-4 rounded-lg flex items-center gap-2 transition-all duration-200">
+                <span>Completed</span>
+                <span class="count-badge bg-gray-600 text-gray-200 text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+              </button>
+              <button data-filter="On-Hold" class="filter-btn text-sm font-semibold py-2 px-4 rounded-lg flex items-center gap-2 transition-all duration-200">
+                <span>On-Hold</span>
+                <span class="count-badge bg-gray-600 text-gray-200 text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+              </button>
+              <button data-filter="Dropped" class="filter-btn text-sm font-semibold py-2 px-4 rounded-lg flex items-center gap-2 transition-all duration-200">
+                <span>Dropped</span>
+                <span class="count-badge bg-gray-600 text-gray-200 text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+              </button>
+              <button data-filter="Plan to Read" class="filter-btn text-sm font-semibold py-2 px-4 rounded-lg flex items-center gap-2 transition-all duration-200">
+                <span>Plan to Read</span>
+                <span class="count-badge bg-gray-600 text-gray-200 text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+              </button>
+            </div>
+
             <div
               id="library-list"
               class="grid grid-cols-1 lg:grid-cols-2 gap-6"
